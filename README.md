@@ -27,6 +27,8 @@ rtl-primitives covers a narrower slice in more depth: Arabic-first booking and c
 - **Booking slots across time zones** with daylight-saving gaps handled, for clinics whose patients book from abroad.
 - **A Hijri-ready calendar** whose values stay ISO Gregorian, with the week start taken from the locale.
 
+**Using an AI coding tool?** [ARABIC_RTL.md](ARABIC_RTL.md) is a free rules file you can drop into your project so Claude Code, Cursor or any agent builds Arabic and RTL screens correctly: layout, keyboard, digits, phone numbers, search, Hijri dates and time zones.
+
 ## What's inside
 
 | Component | What it gets right |

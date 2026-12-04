@@ -91,7 +91,7 @@ export function indexAfterSignificant(text: string, count: number): number {
 
 /**
  * Groups a phone number for display, keeping the digit system it was typed in.
- * "+90554..." -> "+90 590 123 45 67"; "0554..." with countryCode "+90" -> "0590 123 45 67".
+ * "+90590..." -> "+90 590 123 45 67"; "0590..." with countryCode "+90" -> "0590 123 45 67".
  */
 export function formatPhone(text: string, countryCode = ""): string {
   const system = digitSystem(text);

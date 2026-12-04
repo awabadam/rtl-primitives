@@ -26,13 +26,13 @@ describe("formatPhone", () => {
 
 describe("editPhone caret", () => {
   it("keeps the caret after the digit just typed when a space is inserted", () => {
-    // Typing the 5th digit at the end: "0554" + "1" -> "0554 1", caret after "1".
-    expect(editPhone("0554", "05541", 5, "+90")).toEqual({ value: "0554 1", caret: 6 });
+    // Typing the 5th digit at the end: "0590" + "1" -> "0590 1", caret after "1".
+    expect(editPhone("0590", "05901", 5, "+90")).toEqual({ value: "0590 1", caret: 6 });
   });
 
   it("deletes the digit before a group space on Backspace", () => {
-    // "0590 123" with the caret after the space; Backspace removes the space, so the 4 goes instead.
-    expect(editPhone("0590 123", "0590 123", 4, "+90")).toEqual({ value: "0551 75", caret: 3 });
+    // "0590 123" with the caret after the space; Backspace removes the space, so the 0 goes instead.
+    expect(editPhone("0590 123", "0590123", 4, "+90")).toEqual({ value: "0591 23", caret: 3 });
   });
 });
 
@@ -49,9 +49,9 @@ describe("PhoneField formatting", () => {
     const input = screen.getByLabelText("Phone") as HTMLInputElement;
     expect(input).toHaveValue("0590 123 45 67");
     input.focus();
-    input.setSelectionRange(4, 4); // after "0554"
+    input.setSelectionRange(4, 4); // after "0590"
     await userEvent.keyboard("{Backspace}");
-    expect(input).toHaveValue("0551 759 94 5");
+    expect(input).toHaveValue("0591 234 56 7");
     expect(input.selectionStart).toBe(3);
   });
 
